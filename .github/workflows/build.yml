@@ -1,0 +1,28 @@
+
+name: Build Naruto Boss Battle PSP
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Compilar para PSP
+        run: |
+          docker run --rm \
+            -v "$PWD:/source" \
+            -w /source \
+            pspdev/pspdev:latest \
+            make
+
+      - name: Disponibilizar EBOOT
+        uses: actions/upload-artifact@v4
+        with:
+          name: Naruto-Boss-Battle-PSP
+          path: EBOOT.PBP
